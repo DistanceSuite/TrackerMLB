@@ -421,18 +421,16 @@ export default function Visualization() {
                         <div className=" mt-2">
                             {
                                 currentCandidates.map((hit, index) => (
-                                    <div key={index} className="border-t border-gray-300 py-2 px-2 rounded-md flex items-center gap-3 cursor-pointer hover:bg-gray-400 transition" onClick={() => toggleCheck(index)}>
-                                        <button
-                                            onClick={() => toggleCheck(index)}
-                                            className={`w-6 h-6 flex-shrink-0 rounded border-2 flex items-center justify-center transition-colors ${checkedHits[index] ? "bg-green-600 border-green-600" : "bg-white border-gray-400 cursor-pointer"
-                                                }`}
+                                    <button key={index} className="border-t border-gray-300 py-2 px-2 rounded-md flex items-center gap-3 cursor-pointer hover:bg-gray-400 transition" onClick={() => toggleCheck(index)}>
+                                        <div
+                                            className={`w-6 h-6 flex-shrink-0 rounded border-2 flex items-center justify-center transition-colors ${checkedHits[index] ? "bg-green-600 border-green-600" : "bg-white border-gray-400 cursor-pointer"}`}
                                         >
                                             {checkedHits[index] && (
                                                 <Check color="white" />
                                             )}
-                                        </button>
+                                        </div>
                                         <p className="text-sm"><strong>Date:</strong> {hit.game_date} | <strong>Opponent:</strong> {hit.opponent_name} | <strong>Event:</strong> {hit.events} | <strong>Distance:</strong> {hit.hit_distance_sc ? `${hit.hit_distance_sc} ft` : 'N/A'}</p>
-                                    </div>
+                                    </button>
                                 ))
                             }
                         </div>
